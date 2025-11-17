@@ -5,67 +5,95 @@ import EmbedCodeGenerator from "./components/EmbedCodeGenerator";
 import type { ModalConfig } from "./types/config";
 
 function App() {
-  const [modalConfig, setModalConfig] = useState<ModalConfig>({
-    title: "Welcome!",
-    message: "This is your custom popup message",
-    buttonText: "Got it!",
-    position: "center",
-    displayDelay: 2000,
-    displayFrequency: "once",
-    targetPages: "all",
-    specificUrl: "",
-    backgroundColor: "#ffffff",
-    textColor: "#000000",
-    buttonColor: "#3b82f6",
+  const [modalConfig, setModalConfig] = useState<ModalConfig>(() => {
+    const generateId = () => {
+      return "widget_" + Math.random().toString(36).substring(2, 11);
+    };
+
+    return {
+      widgetId: generateId(),
+      title: "Welcome! 👋",
+      message:
+        "Thanks for visiting our website. Subscribe to get the latest updates!",
+      buttonText: "Get Started",
+      position: "center",
+      displayDelay: 2000,
+      displayFrequency: "once",
+      targetPages: "all",
+      specificUrl: "",
+      backgroundColor: "#ffffff",
+      textColor: "#1a202c",
+      buttonColor: "#3b82f6",
+    };
   });
 
   const [showPreview, setShowPreview] = useState<boolean>(false);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold text-gray-900">
-            Popup Widget Builder
-          </h1>
-          <p className="text-gray-600 mt-2">
-            Create and embed custom popups on your website
-          </p>
-        </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 py-8">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left Column - Configuration */}
-          <div>
+          <div className="space-y-6">
             <ModalBuilder config={modalConfig} setConfig={setModalConfig} />
-            <div className="mt-6">
-              <EmbedCodeGenerator config={modalConfig} />
-            </div>
+            <EmbedCodeGenerator config={modalConfig} />
           </div>
 
           {/* Right Column - Preview */}
-          <div className="lg:sticky lg:top-8 h-fit">
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-semibold">Live Preview</h2>
-                <button
-                  onClick={() => setShowPreview(true)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition"
-                >
-                  Show Modal
-                </button>
+          <div className="lg:sticky lg:top-24 h-fit">
+            <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+              <div className="bg-gradient-to-r from-indigo-500 to-purple-600 px-6 py-4">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h2 className="text-xl font-semibold text-white">
+                      Live Preview
+                    </h2>
+                    <p className="text-indigo-100 text-sm mt-1">
+                      See your changes in real-time
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setShowPreview(true)}
+                    className="px-5 py-2.5 bg-white text-indigo-600 rounded-lg hover:bg-indigo-50 transition-all duration-200 font-medium shadow-md hover:shadow-lg transform hover:scale-105"
+                  >
+                    Show Popup
+                  </button>
+                </div>
               </div>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 min-h-[400px] bg-gray-50 relative overflow-hidden">
-                <p className="text-gray-400 text-center">
-                  Preview of your website
-                </p>
-                <ModalPreview
-                  config={modalConfig}
-                  isOpen={showPreview}
-                  onClose={() => setShowPreview(false)}
-                />
+
+              <div className="p-6">
+                <div className="border-2 border-dashed border-gray-300 rounded-xl p-12 min-h-[300px] bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden flex items-center justify-center">
+                  <div
+                    className="relative rounded-lg shadow-2xl max-w-md w-full mx-4 animate-fadeIn"
+                    style={{
+                      backgroundColor: modalConfig.backgroundColor,
+                      color: modalConfig.textColor,
+                    }}
+                  >
+                    {/* Modal Content */}
+                    <div className="p-8">
+                      <h3 className="text-2xl font-bold mb-4">
+                        {modalConfig.title}
+                      </h3>
+                      <p className="mb-6 whitespace-pre-wrap">
+                        {modalConfig.message}
+                      </p>
+                      <button
+                        className="px-6 py-2 rounded-md font-medium text-white hover:opacity-90 transition"
+                        style={{ backgroundColor: modalConfig.buttonColor }}
+                      >
+                        {modalConfig.buttonText}
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              <ModalPreview
+                config={modalConfig}
+                isOpen={showPreview}
+                onClose={() => setShowPreview(false)}
+              />
             </div>
           </div>
         </div>

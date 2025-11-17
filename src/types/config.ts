@@ -1,4 +1,5 @@
 export interface ModalConfig {
+  widgetId?: string;
   title: string;
   message: string;
   buttonText: string;
